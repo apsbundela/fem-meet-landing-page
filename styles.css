@@ -1,0 +1,316 @@
+:root {
+  --ff-primary: "Red Hat Display", sans-serif;
+
+  --fw-bold: 900;
+  --fw-medium: 500;
+
+  --fs-header1: 4rem;
+  --fs-header2: 2.5rem;
+  --fs-overline: 1rem;
+  --fs-bodytext: 1.125rem;
+
+  --clr-dark-teal: hsl(195, 37%, 48%);
+  --clr-teal-hover: hsl(195, 56%, 62%);
+  --clr-light-teal: hsl(192, 90%, 77%);
+  --clr-dark-purple: hsl(268, 34%, 53%);
+  --clr-purple-hover: hsl(268, 54%, 65%);
+  --clr-light-purple: hsl(268, 100%, 86%);
+
+  --clr-neutral-200: hsl(0, 0%, 98%);
+  --clr-neutral-400: hsl(240, 10%, 57%);
+  --clr-neutral-600: hsl(240, 21%, 20%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* line-height: 1.5; */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-header2);
+  line-height: 1;
+}
+
+body {
+    font-family: var(--ff-primary);
+
+    /* My system viewport was 2133px(window.innerWidth) 
+    so limit max width to Prevent very wide layouts and centered element */
+    max-width: 1600px;
+    margin: auto;
+}
+
+.home-page-action {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.75rem;
+    font-family: var(--ff-primary);
+    color: var(--clr-neutral-600);
+    border-radius: 1.5rem;
+    border: 1px solid var(--clr-neutral-600);
+    cursor: pointer;
+    box-shadow: 2px 3px var(--clr-neutral-600);
+}
+
+.meet-logo {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2rem;
+}
+
+.left-hero-img {
+    grid-area: face1;
+}
+
+.right-hero-img {
+    grid-area: face2;
+}
+
+.hero-section {
+    display: grid;
+    /* grid-template-columns: repeat(3, 1fr); */
+    grid-auto-columns: 1fr;
+    grid-template-areas: 
+    "face1 content face2";
+    gap: 1rem;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    grid-area: content;
+    margin-top: 4rem;
+    max-width: 30rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 1.5rem;
+}
+
+.hero-title { 
+    color: var(--clr-neutral-600);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-header1);
+    line-height: 1;
+}
+
+.hero-desc {
+    color: var(--clr-neutral-400);
+    font-weight: 500;
+    font-size: var(--fs-bodytext);
+    text-wrap: pretty;
+    max-width: 30rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.meet-btn {
+    padding: 1.2rem 2.5rem;
+    font-weight: var(--fw-bold);
+    color: var(--clr-neutral-200);
+    border-radius: 1.75rem;
+    cursor: pointer;
+}
+
+.primary-action {
+    background: var(--clr-dark-teal);
+    max-width: 14rem;
+
+}
+
+.primary-action:hover {
+    background: var(--clr-teal-hover);
+    
+}
+
+.secondary-action {
+    background: var(--clr-dark-purple);
+
+}
+
+.secondary-action:hover {
+    background: var(--clr-light-purple);
+}
+
+.version {
+    color: var(--clr-light-teal);
+    font-weight: var(--fw-bold);
+}
+
+.footer {
+
+}
+
+.step {
+    border-radius: 50%;
+    max-width: 70px;
+    max-height: 70px;
+    padding: 20px;
+
+    border: 1px solid var(--clr-neutral-400);
+    font-weight: var(--fw-bold);
+    font-size: 1.2rem;
+    text-align: center;
+    position: relative;
+}
+
+.step::before {
+    position: absolute;
+    content: "";
+    height: 5rem;
+    width: 1px;
+    bottom: 67px;
+    left: 50%;
+    background-color: var(--clr-neutral-400);
+}
+
+.step-2 {
+    margin-top: 2rem;
+}
+
+.main {
+    margin-top: 10rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5rem;
+    text-align: center;
+}
+
+.customer-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin: 0 1.5rem;
+}
+
+.feature-img {
+    border-radius: 1rem;
+    max-width: 270px;
+    max-height: auto;
+    max-width: 100%;
+}
+
+.feature-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.overline {
+    color: var(--clr-dark-teal);
+    font-size: 1.5rem;
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.25rem;
+}
+
+.footer {
+    padding: 5rem;
+    background-image: linear-gradient(
+      hsl(195 37% 48% / 0.8),
+      hsl(195 37% 48% / 0.8)
+    ),
+    url("./assets/desktop/image-footer.jpg");
+    /* background-image: url(./assets/desktop/image-footer.jpg); */
+    background-color: var(--clr-light-purple);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--clr-neutral-200);
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.footer-suggestion {
+    font-size: 1.5rem;
+    color: var(--clr-neutral-200);
+}
+
+@media(max-width:768px) {
+    .hero-section {
+        padding: 2rem;
+        display: grid;
+        row-gap: 2rem;
+        grid-template-columns: repeat(2,1fr);
+        grid-template-areas: 
+        "face1 face2"
+        "content content";
+    }
+
+    .home-page-action {
+        display: none;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .secondary-action {
+        align-self: center;
+    }
+
+    .main {
+        margin-top: 5rem;
+    }
+
+}
+
+@media(max-width:425px) {
+    .hero-actions {
+        flex-direction: column;
+        justify-content: center;
+        margin: auto;
+    }
+
+    .customer-images {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
